@@ -1,7 +1,7 @@
 """Synthetic structural fixtures only (not training data)."""
 import copy
 import unittest
-from tools.check_draft import check, VALIDATOR
+from tools.check_draft import check, VALIDATOR, strict_json_loads
 
 def fixture(lang="en", number=1):
     return {
@@ -32,6 +32,7 @@ class StructuralTests(unittest.TestCase):
         r = fixture()
         r["core_principles"] = ["E99"]
         self.assertIn((1, "SCHEMA"), check([r]))
+        self.assertIn((1, "V001"), check([r]))
     def test_core_subset(self):
         r = fixture()
         r["core_principles"] = ["E01"]
@@ -90,6 +91,22 @@ class StructuralTests(unittest.TestCase):
         r = fixture()
         r["target"] = " "
         self.assertIn((1, "SCHEMA"), check([r]))
+
+    def test_complete_pair_required(self):
+        self.assertIn((1, "V005"), check([fixture()], require_pairs=True))
+    def test_complete_pair_pass(self):
+        self.assertEqual(check([fixture(), fixture("ko")], require_pairs=True), [])
+    def test_partial_draft_default_allowed(self):
+        self.assertEqual(check([fixture()]), [])
+    def test_duplicate_json_key(self):
+        with self.assertRaises(ValueError):
+            strict_json_loads('{"outer":{"a":1,"a":2}}')
+    def test_nonfinite_json(self):
+        for value in ("NaN", "Infinity", "-Infinity"):
+            with self.assertRaises(ValueError):
+                strict_json_loads('{"v":'+value+'}')
+    def test_strict_valid_json(self):
+        self.assertEqual(strict_json_loads('{"a":[1,2]}'), {"a":[1,2]})
 
 if __name__ == "__main__":
     unittest.main()

@@ -30,3 +30,5 @@ Required fields are specified in the [JSON Schema](hpca-v0.3.schema.json). In co
 | V011 | Conflict principle absent from applicable set | FAIL |
 
 JSON-Schema failures are structural FAIL; normalization and V001–V007/V011 cross checks are separate. Exact duplicate target/negative strings should fail review; semantic duplicates require human review. Privacy, rights, clinical gate and authorization checks remain separate. A future Rust validator should enforce the complete structural contract, with CI and release tests. The Python reference checker is only a draft smoke-checker, not a release gate.
+
+Development checker: use `--require-pairs` for a complete bilingual draft; partial drafts are allowed by default. The JSONL parser rejects duplicate object keys and nonstandard nonfinite constants. V001 is now reported alongside SCHEMA for unknown principle enum values. It does not verify semantic equivalence or provenance.

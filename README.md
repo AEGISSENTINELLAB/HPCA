@@ -17,8 +17,8 @@ AI-assisted project drafts are disclosed as such. They do not represent clinical
 - [Contribution guide](CONTRIBUTING.md) · [Code of conduct](CODE_OF_CONDUCT.md)
 - [Safety](SAFETY.md) · [Clinical review](CLINICAL_REVIEW.md) · [Privacy](PRIVACY.md)
 - [Governance](GOVERNANCE.md) · [Dataset card](DATASET_CARD.md)
-- [Literature review](research/LITERATURE_REVIEW.md) · [Pilot protocol](protocols/pilot-v0.md)
+- [Literature review](research/LITERATURE_REVIEW.md) · [Evidence matrix](research/EVIDENCE_MATRIX.md) · [Pilot protocol draft v1](protocols/pilot-v1-draft.md)
 - [Schema specification](schemas/SPEC.md) · [JSON Schema (draft 0.3.0)](schemas/hpca-v0.3.schema.json)
-- [Roadmap](ROADMAP.md)
+- [Roadmap](ROADMAP.md) · [Pilot dry-run](research/PILOT_DRY_RUN.md)
 
 일상 윤리 관련 설계 의견은 환영합니다. 아직 실제 데이터 제출이나 외부 기여물의 병합은 받지 않습니다.
