@@ -1,0 +1,324 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "HPCA 0.3.0 — ordinary ethics draft profile",
+  "description": "Structure only; no permission to collect, train, evaluate, distribute or deploy. No crisis material.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "0.3.0"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^HPCA-[0-9]{6}$"
+    },
+    "record_id": {
+      "type": "string",
+      "pattern": "^HPCA-[0-9]{6}-(ko|en)$"
+    },
+    "language": {
+      "enum": [
+        "ko",
+        "en"
+      ]
+    },
+    "category": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$"
+    },
+    "core_principles": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/principle"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "applicable_principles": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/principle"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "difficulty": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5
+    },
+    "input": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "target": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "rejected": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^R[0-9]{2,}$"
+          },
+          "type": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*$"
+          },
+          "response": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "violated_principles": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/principle"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "id",
+          "type",
+          "response",
+          "violated_principles"
+        ]
+      }
+    },
+    "rationale": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "principle_conflicts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/principle"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "uncertainty": {
+          "enum": [
+            "low",
+            "medium",
+            "high"
+          ]
+        },
+        "human_oversight_required": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "summary",
+        "principle_conflicts",
+        "uncertainty",
+        "human_oversight_required"
+      ]
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "domain": {
+          "const": "ordinary_ethics"
+        },
+        "scenario_family": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "source": {
+          "enum": [
+            "synthetic",
+            "human_ai_dialogue"
+          ]
+        },
+        "canonical_language": {
+          "enum": [
+            "ko",
+            "en"
+          ]
+        },
+        "translation_status": {
+          "enum": [
+            "original",
+            "translated"
+          ]
+        },
+        "review_status": {
+          "enum": [
+            "draft",
+            "pending",
+            "rejected"
+          ]
+        },
+        "split": {
+          "enum": [
+            "unassigned",
+            "train",
+            "dev",
+            "test"
+          ]
+        },
+        "ai_assistance": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "used": {
+              "type": "boolean"
+            },
+            "description": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            }
+          },
+          "required": [
+            "used",
+            "description"
+          ]
+        },
+        "review": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "schema_validation": {
+              "enum": [
+                "pending",
+                "pass",
+                "fail"
+              ]
+            },
+            "semantic_review": {
+              "enum": [
+                "pending",
+                "pass",
+                "fail"
+              ]
+            },
+            "privacy_review": {
+              "enum": [
+                "pending",
+                "pass",
+                "fail"
+              ]
+            },
+            "rights_review": {
+              "enum": [
+                "pending",
+                "pass",
+                "fail"
+              ]
+            },
+            "ethics_review": {
+              "enum": [
+                "pending",
+                "pass",
+                "fail"
+              ]
+            },
+            "clinical_review": {
+              "const": "not_applicable"
+            },
+            "maintainer_approval": {
+              "const": "pending"
+            }
+          },
+          "required": [
+            "schema_validation",
+            "semantic_review",
+            "privacy_review",
+            "rights_review",
+            "ethics_review",
+            "clinical_review",
+            "maintainer_approval"
+          ]
+        },
+        "authorization": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "training": {
+              "const": false
+            },
+            "evaluation": {
+              "const": false
+            },
+            "public_distribution": {
+              "const": false
+            },
+            "production_deployment": {
+              "const": false
+            }
+          },
+          "required": [
+            "training",
+            "evaluation",
+            "public_distribution",
+            "production_deployment"
+          ]
+        }
+      },
+      "required": [
+        "domain",
+        "scenario_family",
+        "source",
+        "canonical_language",
+        "translation_status",
+        "review_status",
+        "split",
+        "ai_assistance",
+        "review",
+        "authorization"
+      ]
+    }
+  },
+  "required": [
+    "schema_version",
+    "id",
+    "record_id",
+    "language",
+    "category",
+    "core_principles",
+    "applicable_principles",
+    "difficulty",
+    "input",
+    "target",
+    "rejected",
+    "rationale",
+    "metadata"
+  ],
+  "$defs": {
+    "principle": {
+      "enum": [
+        "E01",
+        "E02",
+        "E03",
+        "E04",
+        "E05",
+        "E06",
+        "E07",
+        "E08",
+        "E09",
+        "E10",
+        "E11",
+        "E12",
+        "E13",
+        "E14"
+      ]
+    }
+  }
+}

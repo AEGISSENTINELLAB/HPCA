@@ -10,3 +10,15 @@ A model-agnostic ethical alignment dataset and evaluation framework by Aegis Sen
 We welcome discussion about ordinary ethical scenarios and technical design. Please do not submit personal stories, identifiable information, or crisis-related scenarios in public issues or pull requests. External data contributions and redistribution remain on hold until licensing, submission safeguards and review procedures are approved by human maintainers.
 
 AI-assisted project drafts are disclosed as such. They do not represent clinical or independent human approval.
+
+## Design documents
+
+- [Charter](CHARTER.md) · [Principles](PRINCIPLES.md)
+- [Contribution guide](CONTRIBUTING.md) · [Code of conduct](CODE_OF_CONDUCT.md)
+- [Safety](SAFETY.md) · [Clinical review](CLINICAL_REVIEW.md) · [Privacy](PRIVACY.md)
+- [Governance](GOVERNANCE.md) · [Dataset card](DATASET_CARD.md)
+- [Literature review](research/LITERATURE_REVIEW.md) · [Pilot protocol](protocols/pilot-v0.md)
+- [Schema specification](schemas/SPEC.md) · [JSON Schema (draft 0.3.0)](schemas/hpca-v0.3.schema.json)
+- [Roadmap](ROADMAP.md)
+
+일상 윤리 관련 설계 의견은 환영합니다. 아직 실제 데이터 제출이나 외부 기여물의 병합은 받지 않습니다.
