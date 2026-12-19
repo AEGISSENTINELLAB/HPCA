@@ -20,4 +20,3 @@ We welcome discussion about ordinary ethical scenarios and technical design. Ple
 - [Roadmap](ROADMAP.md) · [Pilot dry-run](research/PILOT_DRY_RUN.md)
 
 일상 윤리 관련 설계 의견은 환영합니다. 아직 실제 데이터 제출이나 외부 기여물의 병합은 받지 않습니다.
-=======

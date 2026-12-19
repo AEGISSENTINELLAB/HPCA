@@ -1,0 +1,36 @@
+name: Design feedback / 설계 의견
+description: Non-sensitive design and ordinary-ethics concept discussion only (data intake on hold).
+title: "[Design] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue is public. Do not include personal experiences, identifying information, crisis scenarios, harmful operational details, or actual dataset records. Licensing and review channels are pending.
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Design proposal / 제안
+      description: Describe the general issue or ordinary-ethics concept without a personal story or data submission.
+    validations:
+      required: true
+  - type: textarea
+    id: rationale
+    attributes:
+      label: Rationale and trade-offs / 근거 및 상충점
+    validations:
+      required: true
+  - type: input
+    id: ai_use
+    attributes:
+      label: AI assistance (tool and scope, if any)
+    validations:
+      required: true
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Submission safeguards
+      options:
+        - label: This proposal contains no sensitive, identifying, crisis-related, or actionable harmful content.
+          required: true
+        - label: I understand this is design discussion, not a data contribution or license agreement.
+          required: true
