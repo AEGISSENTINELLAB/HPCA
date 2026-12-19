@@ -9,8 +9,6 @@ A model-agnostic ethical alignment dataset and evaluation framework by Aegis Sen
 
 We welcome discussion about ordinary ethical scenarios and technical design. Please do not submit personal stories, identifiable information, or crisis-related scenarios in public issues or pull requests. External data contributions and redistribution remain on hold until licensing, submission safeguards and review procedures are approved by human maintainers.
 
-AI-assisted project drafts are disclosed as such. They do not represent clinical or independent human approval.
-
 ## Design documents
 
 - [Charter](CHARTER.md) · [Principles](PRINCIPLES.md)
